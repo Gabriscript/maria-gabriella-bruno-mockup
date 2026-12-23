@@ -134,10 +134,22 @@ h1 { font-size: var(--step-4); }
 .ages a:hover span { text-decoration: underline; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 
-/* Statement */
-.about { padding-bottom: var(--section); }
-.about p { max-width: 30ch; font-size: var(--step-2); font-weight: 300; line-height: 1.35; letter-spacing: -0.015em; }
-.about p + p { max-width: 60ch; margin-top: 24px; font-size: var(--step-0); font-weight: 350; line-height: 1.6; letter-spacing: 0; color: var(--ink-2); }
+/* Chi sono */
+.chi { padding-bottom: var(--section); }
+.chi .photo { max-width: 26rem; }
+.chi .side { margin-top: 32px; }
+.chi .lead { max-width: 40ch; }
+.cv { display: grid; gap: 36px; margin-top: 40px; }
+.cv ul { display: grid; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--olive-line); }
+.cv li { line-height: 1.45; }
+
+/* Recensioni */
+.rec { padding-block: var(--section); border-top: 1px solid var(--sage); }
+.rec figcaption { margin-top: 12px; font-size: var(--step--1); color: var(--ink-2); }
+.rec .first { margin-top: 40px; }
+.rec h2 + p { margin-top: 12px; }
+.rec .first blockquote { max-width: 36ch; font-size: var(--step-3); font-weight: 300; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
+.others { display: grid; gap: 32px; margin-top: 48px; }
 
 /* Ginecologia */
 .gin { padding-block: var(--section); background: var(--sage); }
@@ -216,6 +228,7 @@ h1 { font-size: var(--step-4); }
 @media (min-width: 40em) {
   .ages { gap: 8px; }
   .ages img { aspect-ratio: 2 / 3; }
+  .cv { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; }
   .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel { padding: 56px 48px; }
   .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -243,8 +256,8 @@ h1 { font-size: var(--step-4); }
   .ages { margin-top: 0; }
   .ages img { aspect-ratio: auto; height: min(33rem, 66dvh); }
 
-  .about .split { align-items: end; }
-  .about p + p { margin-top: 0; }
+  .chi .side { align-self: center; }
+  .others { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 72px; }
 
   .gin h2 { position: sticky; top: 48px; }
   .rows li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px; align-items: baseline; }
@@ -270,7 +283,7 @@ h1 { font-size: var(--step-4); }
   .con .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 }
 
-@media (min-width: 68em) { .nav ul { display: flex; } }
+@media (min-width: 72em) { .nav ul { display: flex; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -285,6 +298,7 @@ h1 { font-size: var(--step-4); }
   <a class="mark" href="./">Dott.ssa Maria Gabriella Bruno <small>Specialista in Ostetricia e Ginecologia</small></a>
   <nav class="nav" aria-label="Sezioni">
     <ul>
+      <li><a class="tap" href="#chi-sono">Chi sono</a></li>
       <li><a class="tap" href="#ginecologia">Ginecologia</a></li>
       <li><a class="tap" href="#ostetricia">Ostetricia</a></li>
       <li><a class="tap" href="#ecografie">Ecografie</a></li>
@@ -311,10 +325,61 @@ h1 { font-size: var(--step-4); }
     </div>
   </section>
 
-  <section class="about" aria-label="La dottoressa">
+  <section class="chi" id="chi-sono" aria-labelledby="t-chi">
     <div class="wrap split">
-      <p>Più di 30 anni di attività clinica al servizio della salute femminile.</p>
-      <p>La Dott.ssa Bruno riceve nel suo studio privato all'interno della Città di Lecce Hospital. Ogni paziente è seguita con ascolto, empatia e piani terapeutici su misura, secondo le più moderne linee guida.</p>
+      <div class="photo"><img src="img/dottoressa.webp" width="416" height="520" alt="La Dott.ssa Maria Gabriella Bruno in camice bianco alla scrivania del suo studio"></div>
+      <div class="side">
+        <h2 id="t-chi">Dott.ssa Maria Gabriella Bruno</h2>
+        <p class="lead">Da più di 30 anni al servizio della salute femminile, con ascolto, empatia e piani terapeutici su misura.</p>
+        <div class="cv">
+          <div>
+            <h3>Titoli ed esperienza</h3>
+            <ul>
+              <li>Specialista in Ostetricia e Ginecologia</li>
+              <li>Responsabile dell'ambulatorio di ginecologia della Città di Lecce Hospital</li>
+              <li>Dirigente medico all'ospedale Vito Fazzi di Lecce fino al 2023</li>
+              <li>Diploma in procedure invasive di diagnosi prenatale, scuola Ian Donald</li>
+              <li>30 pubblicazioni e 15 interventi come relatrice</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Competenze</h3>
+            <ul>
+              <li>Prevenzione oncologica</li>
+              <li>Ecografia e diagnosi prenatale</li>
+              <li>Endocrinologia ginecologica</li>
+              <li>Menopausa</li>
+              <li>Uroginecologia</li>
+              <li>Contraccezione</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rec" id="recensioni" aria-labelledby="t-rec">
+    <div class="wrap">
+      <h2 id="t-rec">Dicono di noi</h2>
+      <p class="muted">Una selezione dalle recensioni su Google.</p>
+      <figure class="first">
+        <blockquote>«Fin dal primo momento mi sono sentita accolta, ascoltata e a mio agio.»</blockquote>
+        <figcaption>Sara D.</figcaption>
+      </figure>
+      <div class="others">
+        <figure>
+          <blockquote>«La dottoressa è professionale, attenta e disponibile, mette subito a proprio agio e ascolta con cura le esigenze della paziente.»</blockquote>
+          <figcaption>Sara S.</figcaption>
+        </figure>
+        <figure>
+          <blockquote>«[...] la dottoressa è stata molto chiara oltre che brava a spiegare tutto nei minimi dettagli.»</blockquote>
+          <figcaption>Veronica</figcaption>
+        </figure>
+        <figure>
+          <blockquote>«È bello trovare una professionista così attenta e umana, che ti fa sentire tranquilla e seguita.»</blockquote>
+          <figcaption>Azzurra C.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -426,6 +491,7 @@ h1 { font-size: var(--step-4); }
   <div class="wrap">
     <p>Dott.ssa Maria Gabriella Bruno, P.IVA 05320070757</p>
     <ul>
+      <li><a class="tap" href="#chi-sono">Chi sono</a></li>
       <li><a class="tap" href="#ginecologia">Ginecologia</a></li>
       <li><a class="tap" href="#ostetricia">Ostetricia</a></li>
       <li><a class="tap" href="#ecografie">Ecografie</a></li>
@@ -433,7 +499,7 @@ h1 { font-size: var(--step-4); }
       <li><a class="tap" href="#pubblicazioni">Pubblicazioni</a></li>
       <li><a class="tap" href="#contatti">Contatti</a></li>
     </ul>
-    <p>Proposta di restyling realizzata da MadHat Works, non è il sito ufficiale. Le foto delle tre fasi della vita e della gravidanza sono di Pexels, a scopo illustrativo.</p>
+    <p>Proposta di restyling realizzata da MadHat Works, non è il sito ufficiale. Le foto delle tre fasi della vita e della gravidanza sono di Pexels, a scopo illustrativo. Titoli ed esperienza vengono da fonti pubbliche e vanno confermati dalla dottoressa.</p>
   </div>
 </footer>
 
